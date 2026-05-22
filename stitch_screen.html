@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DysgraphiaLens - Dysgraphia Detection</title>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#002105",
+                    "surface-tint": "#006e20",
+                    "outline-variant": "#becab9",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#f8f9fa",
+                    "on-tertiary-fixed": "#002114",
+                    "on-surface": "#191c1d",
+                    "on-secondary-fixed": "#141b2b",
+                    "inverse-surface": "#2e3132",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#404758",
+                    "on-tertiary-container": "#007752",
+                    "tertiary-container": "#83ffc7",
+                    "on-surface-variant": "#3f4a3d",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#d9dff5",
+                    "background": "#f8f9fa",
+                    "on-background": "#191c1d",
+                    "on-tertiary-fixed-variant": "#005137",
+                    "on-primary-fixed-variant": "#005316",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-low": "#f3f4f5",
+                    "error": "#ba1a1a",
+                    "primary": "#006e20",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed": "#dce2f7",
+                    "surface": "#f8f9fa",
+                    "on-primary-container": "#007924",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#edeeef",
+                    "tertiary": "#006c4b",
+                    "primary-fixed-dim": "#77dc7a",
+                    "outline": "#6f7a6c",
+                    "secondary": "#575e70",
+                    "on-secondary-container": "#5c6274",
+                    "surface-dim": "#d9dadb",
+                    "secondary-fixed-dim": "#c0c6db",
+                    "tertiary-fixed": "#68fcbf",
+                    "inverse-on-surface": "#f0f1f2",
+                    "tertiary-fixed-dim": "#45dfa4",
+                    "inverse-primary": "#77dc7a",
+                    "primary-container": "#98ff98",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#93f993"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin": "32px",
+                    "xs": "8px",
+                    "xl": "64px",
+                    "sm": "16px",
+                    "md": "24px",
+                    "base": "4px",
+                    "gutter": "24px",
+                    "lg": "40px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "h2": ["Inter"],
+                    "button": ["Inter"],
+                    "h3": ["Inter"],
+                    "h1": ["Inter"],
+                    "label-caps": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "h2": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "button": ["16px", {"lineHeight": "1", "fontWeight": "600"}],
+                    "h3": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #becab9;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-on-surface docked full-width top-0 sticky z-50 border-b border-outline-variant dark:border-outline flat no shadows">
+<div class="flex items-center justify-between px-margin py-base w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-h3" data-icon="neurology">neurology</span>
+<h1 class="text-h3 font-h3 font-bold text-primary dark:text-primary-fixed-dim tracking-tight">DysgraphiaLens</h1>
+</div>
+<div class="hidden md:flex items-center gap-md">
+<a class="text-primary dark:text-primary-fixed-dim font-bold font-body-md hover:bg-surface-container-low transition-colors px-sm py-xs rounded-lg" href="#">Analyze</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-body-md hover:bg-surface-container-low transition-colors px-sm py-xs rounded-lg" href="#">History</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-body-md hover:bg-surface-container-low transition-colors px-sm py-xs rounded-lg" href="#">Learning</a>
+</div>
+<button class="material-symbols-outlined p-xs rounded-full hover:bg-surface-container-low transition-colors" data-icon="account_circle">account_circle</button>
+</div>
+</header>
+<main class="flex-grow w-full max-w-4xl mx-auto px-sm md:px-margin py-md space-y-md">
+<!-- Hero/Header Section -->
+<section class="space-y-xs py-sm">
+<h2 class="font-h1 text-h1 text-on-background tracking-tight">Dysgraphia Detection</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                Upload a sample of handwriting for precise clinical analysis using advanced neurological models.
+            </p>
+</section>
+<!-- Main Workspace: Bento Style -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Left Column: Upload & Configuration -->
+<div class="md:col-span-7 space-y-gutter">
+<!-- File Upload Zone -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm hover:shadow-md transition-shadow">
+<label class="block mb-sm">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Input Sample</span>
+</label>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center space-y-sm bg-surface-container-low group hover:bg-primary-container/10 hover:border-primary transition-all cursor-pointer">
+<span class="material-symbols-outlined text-outline text-[48px] group-hover:text-primary transition-colors" data-icon="upload_file">upload_file</span>
+<div class="text-center">
+<p class="font-body-md text-on-surface font-semibold">Drop image here or click to browse</p>
+<p class="text-on-surface-variant text-sm mt-xs">Supports JPG, PNG (Max 5MB)</p>
+</div>
+</div>
+</div>
+<!-- Model Selection Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+<label class="block mb-sm">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Analysis Engine</span>
+</label>
+<div class="relative">
+<select class="w-full h-12 px-md bg-surface-container-low border border-outline-variant rounded-xl font-body-md text-on-surface appearance-none focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all">
+<option value="cnn">CNN (Convolutional Neural Network) - Recommended</option>
+<option value="rf">Random Forest Classifier</option>
+<option value="svm">Support Vector Machine (SVM)</option>
+<option value="knn">K-Nearest Neighbors (KNN)</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+<p class="mt-sm font-body-md text-sm text-on-surface-variant italic">High-precision neural processing for granular handwriting features.</p>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-primary-container text-on-primary-container font-button text-button py-md rounded-xl flex items-center justify-center gap-sm hover:bg-tertiary-container active:scale-[0.98] transition-all shadow-sm">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                    Predict Analysis
+                </button>
+</div>
+<!-- Right Column: Results Placeholder -->
+<div class="md:col-span-5 h-full">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-md h-full min-h-[320px] flex flex-col relative overflow-hidden">
+<div class="mb-md">
+<h3 class="font-h3 text-h3 text-on-surface">Analysis Results</h3>
+<div class="h-1 w-12 bg-primary rounded-full mt-xs"></div>
+</div>
+<!-- Placeholder State -->
+<div class="flex-grow flex flex-col items-center justify-center text-center space-y-md opacity-60">
+<div class="w-20 h-20 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-[32px] text-on-surface-variant" data-icon="pending">pending</span>
+</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Awaiting input...</p>
+<p class="text-sm text-on-surface-variant px-md">Upload an image and select a model to see the diagnostic breakdown.</p>
+</div>
+</div>
+<!-- Background Illustration Style -->
+<div class="absolute -bottom-8 -right-8 opacity-5">
+<span class="material-symbols-outlined text-[160px]" data-icon="draw">draw</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Educational/Info Section -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter pt-md pb-xl">
+<div class="bg-on-secondary-fixed/5 rounded-xl p-md flex gap-md items-start">
+<div class="bg-primary-container p-xs rounded-lg">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="school">school</span>
+</div>
+<div>
+<h4 class="font-body-md font-bold text-on-surface">Why model choice matters?</h4>
+<p class="text-sm text-on-surface-variant mt-base">CNNs are best for visual patterns, while SVM and KNN are highly effective for tabular feature extraction.</p>
+</div>
+</div>
+<div class="bg-on-secondary-fixed/5 rounded-xl p-md flex gap-md items-start">
+<div class="bg-secondary-container p-xs rounded-lg">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="verified_user">verified_user</span>
+</div>
+<div>
+<h4 class="font-body-md font-bold text-on-surface">Clinical Privacy</h4>
+<p class="text-sm text-on-surface-variant mt-base">All images are processed securely and discarded immediately after the prediction is generated.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface dark:bg-on-surface fixed bottom-0 w-full flex justify-around items-center px-sm py-xs rounded-t-xl border-t border-outline-variant dark:border-outline shadow-lg dark:shadow-none z-50">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-on-primary-fixed-variant text-on-primary-container dark:text-primary-fixed rounded-full px-4 py-1 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span class="font-label-caps text-label-caps mt-base">Analyze</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-caps text-label-caps mt-base">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-label-caps text-label-caps mt-base">Learning</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps mt-base">Profile</span>
+</a>
+</nav>
+<!-- Spacer for mobile nav -->
+<div class="h-20 md:hidden"></div>
+</body></html>
